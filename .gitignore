@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Datasets
+data/
+
+# Generated models and embeddings
+models/
+*.model
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+
+# Instructor reference notebook
+EmbeddingClusteringVectorizationWorkshop_Fall2025.ipynb
+
+# Environment variables
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
