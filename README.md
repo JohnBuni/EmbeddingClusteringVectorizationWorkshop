@@ -29,9 +29,11 @@ The project uses the **Brown Corpus**, containing 500 documents, 15 textual cate
 | Precision@5 | **64%** | 56% | 14% |
 | Precision@10 | **55%** | 49% | 15% |
 | Semantic ROC-AUC | 0.9725 | **0.9775** | 0.7225 |
-| Training Time (s; GloVe epoch sum) | **20.15** | 62.68 | 250.30 |
+| Training Time (s; GloVe epoch sum) | **25.12** | 76.34 | 268.22 |
 
 **Recommended model:** CBOW for the recorded, fully judged semantic query expansion experiment. Relevance judgments are subjective and AI-assisted; results and training times may vary on rerun.
+
+**Reproducibility:** A fresh Windows Python 3.13.1 virtual environment using the pinned dependencies reproduced the reported model-quality metrics. All 168 code cells executed sequentially without errors, and all 17 consolidated validation checks passed.
 
 ## Getting Started
 
@@ -47,7 +49,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Open the notebook in VS Code with the Python and Jupyter extensions, select the project virtual environment as the kernel, and run all cells from the repository root. The corpus downloads automatically if it is not already available; models are generated locally.
+Open the notebook in VS Code with the Python and Jupyter extensions, select the project virtual environment as the kernel, and run all cells from the repository root. NLTK reuses an available Brown Corpus cache or downloads the corpus if needed; models are trained and generated locally.
 
 If a rerun retrieves previously unjudged neighbors, review the pending relevance assessments before interpreting the provisional precision scores. See the detailed documentation for this workflow.
 

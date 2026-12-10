@@ -166,14 +166,14 @@ The embedding architectures are evaluated using:
 
 ### Consolidated Model Comparison
 
-These values describe the completed experiment recorded in the notebook, with fully judged retrieval candidates. They are not guaranteed results of an independent rerun.
+These values describe the completed clean-environment experiment recorded in the notebook, with fully judged retrieval candidates. The reported model-quality metrics reproduced those of the original experiment at the displayed precision; training times changed. Results are not guaranteed to be identical in future runs.
 
 | Evaluation Metric | CBOW | Skip-gram | GloVe |
 |---|---:|---:|---:|
 | Vocabulary Size | 13,945 | 13,945 | 13,945 |
 | Embedding Dimensions | 100 | 100 | 100 |
 | Matrix Memory (MiB) | 5.32 | 5.32 | 5.32 |
-| Training Time (Seconds; GloVe epoch sum) | 20.15 | 62.68 | 250.30 |
+| Training Time (Seconds; GloVe epoch sum) | 25.12 | 76.34 | 268.22 |
 | Vocabulary Coverage | 29.25% | 29.25% | 29.25% |
 | Token Coverage | 94.49% | 94.49% | 94.49% |
 | Query Coverage | 100% | 100% | 100% |
@@ -199,7 +199,7 @@ The complete notebook contains an expanded comparison of 25 quantitative evaluat
 - CBOW required the shortest recorded training duration.
 - All three embedding matrices required identical storage capacity.
 
-Word2Vec timings measure the model training calls and exclude vocabulary construction. The consolidated GloVe figure sums epoch durations (250.30 seconds); the full optimization loop took 250.35 seconds, excluding co-occurrence construction and training-data preparation. Differences in epochs, context sampling, objectives, and implementation limit direct computational efficiency comparisons. All final matrices occupy approximately 5.32 MiB, excluding model metadata and training state.
+Word2Vec timings measure the model training calls and exclude vocabulary construction. The consolidated GloVe figure sums epoch durations (268.22 seconds); the full optimization loop took 268.28 seconds, excluding co-occurrence construction and training-data preparation. Differences in epochs, context sampling, objectives, and implementation limit direct computational efficiency comparisons. All final matrices occupy approximately 5.32 MiB, excluding model metadata and training state.
 
 ### Recommended Model
 
@@ -346,9 +346,11 @@ The experimental workflow uses controlled random seeds, shared vocabulary constr
 
 The software versions used during experimentation are recorded in the notebook.
 
-All 17 consolidated comparison validation checks passed in the saved results. The edited workflow retains those recorded results; a complete fresh re-execution is a separate reproducibility check.
+The workflow was re-executed in a separate project directory using a newly created Windows Python 3.13.1 virtual environment and the pinned dependencies. Dependency installation and `pip check` succeeded. Only the notebook and requirements file were copied into the test directory; no previously generated project data, models or evaluation artifacts were carried over. All 168 code cells executed sequentially (1–168) without recorded errors, all 17 consolidated comparison validation checks passed, and the previous `tqdm` notebook-widget compatibility warning was absent. The original relevance judgments were reconstructed from the embedded reference, with all 278 unique retrieved query-neighbor pairs judged.
 
-Training durations and numerical results may vary across hardware, software environments, and independent training runs. Single-worker Word2Vec and fixed random seeds improve repeatability but do not guarantee identical vectors or rankings. The recorded notebook outputs describe the completed experiment; restart the kernel and run all cells in order to verify the revised workflow in a fresh environment.
+The reported corpus statistics and model-quality metrics matched the original experiment at the displayed precision. The combined recorded training time (using the GloVe epoch sum) was 369.68 seconds, compared with 333.13 seconds originally. NLTK may have reused an existing global Brown Corpus cache, so this test does not independently verify downloading the corpus from scratch. It also does not establish bitwise equality of model artifacts.
+
+Training durations and numerical results may vary across hardware, software environments, and independent training runs. Single-worker Word2Vec and fixed random seeds improve repeatability but do not guarantee identical vectors or rankings. The recorded notebook outputs describe the successful clean-environment experiment; restart the kernel and run all cells in order to reproduce the workflow in another environment.
 
 ## Limitations
 
